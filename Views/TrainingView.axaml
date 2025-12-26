@@ -1,0 +1,10 @@
+<!-- Views/TrainingView.axaml -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TacticalSketcherApp.Views.TrainingView">
+
+  <Grid Background="#222222">
+    <TextBlock Text="Training View - Coming Soon" HorizontalAlignment="Center" VerticalAlignment="Center"
+               Foreground="#FFFFFF" FontSize="24"/>
+  </Grid>
+</UserControl>

@@ -1,0 +1,376 @@
+<!-- MainWindow.axaml -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:TacticalSketcherApp.Views"
+        xmlns:models="clr-namespace:TacticalSketcherApp.Models"
+        xmlns:vm="clr-namespace:TacticalSketcherApp.ViewModels"
+        x:Class="TacticalSketcherApp.MainWindow"
+        Title="Tactical Sketcher for Squad"
+        Width="1400"
+        Height="900"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="#000000">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Background="#111111">
+
+    <!-- Menu Bar -->
+    <Border Grid.Row="0" Classes="Panel" BorderThickness="0,0,0,1">
+      <Menu Background="Transparent" Foreground="#ffffff">
+      <MenuItem Header="_Файл">
+        <MenuItem Name="OpenImageMenuItem" Header="_Открыть карту"/>
+        <MenuItem Name="RecentMapsMenuItem" Header="_Недавние карты"/>
+        <MenuItem Header="_Сохранить проект" Command="{Binding SaveProjectCommand}"/>
+        <MenuItem Header="_Загрузить проект" Command="{Binding LoadProjectCommand}"/>
+        <MenuItem Header="_Новый проект" Command="{Binding NewProjectCommand}"/>
+        <MenuItem Name="SaveSlideProjectMenuItem" Header="_Сохранить проект со слайдами"/>
+        <MenuItem Name="LoadSlideProjectMenuItem" Header="_Загрузить проект со слайдами"/>
+        <MenuItem Header="_Экспорт PNG" Command="{Binding ExportPngCommand}"/>
+        <Separator/>
+        <MenuItem Name="ExitMenuItem" Header="_Выход"/>
+      </MenuItem>
+      <MenuItem Header="_Правка">
+        <MenuItem Name="AddRectangleMenuItem" Header="Добавить _прямоугольник"/>
+        <MenuItem Name="UndoMenuItem" Header="_Отменить" Command="{Binding UndoCommand}" InputGesture="Ctrl+Z"/>
+        <MenuItem Name="RedoMenuItem" Header="_Повторить" Command="{Binding RedoCommand}" InputGesture="Ctrl+Y"/>
+      </MenuItem>
+      <MenuItem Header="_Вид">
+        <MenuItem Name="ZoomInMenuItem" Header="_Приблизить"
+                  Command="{Binding ZoomInCommand}"/>
+        <MenuItem Name="ZoomOutMenuItem" Header="_Отдалить"
+                  Command="{Binding ZoomOutCommand}"/>
+        <MenuItem Name="ResetViewMenuItem" Header="_Сброс вида"
+                  Command="{Binding ResetViewCommand}"/>
+        <MenuItem Name="ToggleGridMenuItem" Header="_Сетка"
+                  Command="{Binding ToggleGridCommand}"/>
+      </MenuItem>
+      <MenuItem Name="ColorMenuRoot" Header="_Цвет"/>
+      <MenuItem Name="ThicknessMenuRoot" Header="_Толщина"/>
+      <MenuItem Name="FontMenuRoot" Header="_Шрифт"/>
+      <MenuItem Name="ArrowStyleMenuRoot" Header="_Стиль стрелок"/>
+      <MenuItem Header="_Слои">
+        <MenuItem Name="ShowFriendlyLayerMenuItem" Header="Вкл/Выкл _Дружественные"
+                  Command="{Binding ToggleFriendlyLayerCommand}"/>
+        <MenuItem Name="ShowEnemyLayerMenuItem" Header="Вкл/Выкл _Противник"
+                  Command="{Binding ToggleEnemyLayerCommand}"/>
+        <MenuItem Name="ShowLinesLayerMenuItem" Header="Вкл/Выкл _Линии"
+                  Command="{Binding ToggleLinesLayerCommand}"/>
+        <MenuItem Name="ShowMarkersLayerMenuItem" Header="Вкл/Выкл _Маркеры"
+                  Command="{Binding ToggleMarkersLayerCommand}"/>
+      </MenuItem>
+      </Menu>
+    </Border>
+
+    <!-- Tab Control -->
+    <TabControl Name="MainTabControl" Grid.Row="1" Background="Transparent" Margin="12,8">
+      <TabItem Header="Тактики" IsSelected="True">
+        <!-- Main Content Area -->
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="120"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="200"/>
+          </Grid.ColumnDefinitions>
+
+          <!-- Адаптивные триггеры временно отключены из-за проблем с компиляцией -->
+            <!-- Marker Panel -->
+      <Border Grid.Column="0" Classes="Panel" BorderThickness="0,0,1,0" Margin="0,0,6,0">
+        <StackPanel Margin="12" Spacing="10">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="6">
+            <TextBlock Text="МАРКЕРЫ" FontWeight="Bold" Foreground="#00FFFF"
+                       FontSize="13" LetterSpacing="1"/>
+            <Button Name="AddMarkerButton" Content="+" Width="28" Height="28"
+                    ToolTip.Tip="Добавить свой маркер"
+                    Command="{Binding AddMarkerCommand}"/>
+          </StackPanel>
+          <TextBox Name="MarkerSearchBox" Watermark="Поиск маркера..." Height="32"/>
+          <ListBox Name="MarkerItemsControl" Margin="0,8,0,0"
+                   Background="Transparent" BorderThickness="0"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal"/>
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Border Background="#333333" CornerRadius="4" Margin="2"
+                        BorderBrush="#555555" BorderThickness="1" Width="60" Height="60">
+                  <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontSize="10" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+                    <TextBlock Text="●" FontSize="16" HorizontalAlignment="Center"/>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+      </Border>
+
+      <!-- Slide Preview Panel -->
+      <Border Grid.Column="1" Classes="Panel" BorderThickness="0,0,1,0" Margin="0,0,6,0">
+        <StackPanel Margin="8" Spacing="8">
+            <TextBlock Text="СЛАЙДЫ" FontWeight="Bold" Foreground="#00FFFF"
+                     FontSize="11" LetterSpacing="1" HorizontalAlignment="Center"/>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl Name="SlidesItemsControl" ItemsSource="{Binding Slides}" Margin="0,4,0,0">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Vertical" Spacing="6"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SlideViewModel">
+                  <views:SlidePreviewItem SlideName="{Binding Name}"
+                                         IsActive="{Binding IsActive}"
+                                         Thumbnail="{Binding Thumbnail}"/>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </StackPanel>
+      </Border>
+
+      <!-- Canvas Area -->
+        <Border Grid.Column="2" BorderBrush="#555555" BorderThickness="1" Background="#222222">
+        <Grid RowDefinitions="Auto,Auto,*">
+          <!-- Tools Panel -->
+          <Border Grid.Row="0" Classes="Panel" BorderThickness="0,0,0,1">
+            <ListBox Name="ToolsItemsControl" ItemsSource="{Binding Tools}" Margin="12,8"
+                     Background="Transparent" BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                     ScrollViewer.VerticalScrollBarVisibility="Disabled">
+              <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Button Classes="ToolbarButton"
+                          Content="{Binding Icon}"
+                          ToolTip.Tip="{Binding Description}"
+                          Command="{Binding SelectToolCommand}"
+                          CommandParameter="{Binding Type}"
+                          IsEnabled="True"
+                          Width="32" Height="32" Margin="2"
+                          Background="#333333"
+                          Foreground="#FFFFFF"
+                          BorderBrush="#555555"
+                          BorderThickness="1"
+                          Click="ToolButton_Click"/>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+
+          <!-- Navigation Panel -->
+          <Border Grid.Row="1" Classes="Panel" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Margin="12,8" Spacing="8">
+              <!-- Color Palette -->
+              <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <TextBlock Text="ЦВЕТ" Foreground="#888888" FontSize="9" FontWeight="Bold"
+                           VerticalAlignment="Bottom" Margin="0,0,4,2"/>
+                <StackPanel Name="ColorPalettePanel" Orientation="Horizontal" Spacing="3"/>
+              </StackPanel>
+
+              <Border Width="1" Height="24" Background="#555555" VerticalAlignment="Center"/>
+
+              <!-- File Tools -->
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="ФАЙЛ" Foreground="#888888" FontSize="9" FontWeight="Bold"
+                           VerticalAlignment="Bottom" Margin="0,0,8,2"/>
+                <Button Classes="ToolbarButton" Content="📁" ToolTip.Tip="Открыть карту"
+                        Command="{Binding OpenImageCommand}"/>
+              </StackPanel>
+
+              <Border Width="1" Height="24" Background="#555555" VerticalAlignment="Center"/>
+
+              <!-- Navigation Tools -->
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="ВИД" Foreground="#888888" FontSize="9" FontWeight="Bold"
+                           VerticalAlignment="Bottom" Margin="0,0,8,2"/>
+                <Button Classes="ToolbarButton" Content="⊕" ToolTip.Tip="Приблизить" FontSize="14"
+                        Command="{Binding ZoomInCommand}"/>
+                <Button Classes="ToolbarButton" Content="⊖" ToolTip.Tip="Отдалить" FontSize="14"
+                        Command="{Binding ZoomOutCommand}"/>
+                <Button Classes="ToolbarButton" Content="⌂" ToolTip.Tip="Сброс вида"
+                        Command="{Binding ResetViewCommand}"/>
+                <Button Classes="ToolbarButton" Content="⊞" ToolTip.Tip="Сетка"
+                        Command="{Binding ToggleGridCommand}"/>
+              </StackPanel>
+
+              <!-- Панель навигации картой -->
+              <StackPanel Orientation="Horizontal" Spacing="2" Margin="0,4,0,0">
+                <TextBlock Text="КАРТА" Foreground="#888888" FontSize="9" FontWeight="Bold"
+                           VerticalAlignment="Bottom" Margin="0,0,4,2"/>
+                <Button Name="PanUpButton" Classes="ToolbarButton" Content="↑" ToolTip.Tip="Переместить вверх" Width="24" Height="20"
+                        Command="{Binding PanCommand}" CommandParameter="Up"/>
+                <StackPanel Orientation="Vertical" Spacing="1">
+                  <Button Name="PanLeftButton" Classes="ToolbarButton" Content="←" ToolTip.Tip="Переместить влево" Width="24" Height="20"
+                          Command="{Binding PanCommand}" CommandParameter="Left"/>
+                  <Button Name="PanRightButton" Classes="ToolbarButton" Content="→" ToolTip.Tip="Переместить вправо" Width="24" Height="20"
+                          Command="{Binding PanCommand}" CommandParameter="Right"/>
+                </StackPanel>
+                <Button Name="PanDownButton" Classes="ToolbarButton" Content="↓" ToolTip.Tip="Переместить вниз" Width="24" Height="20"
+                        Command="{Binding PanCommand}" CommandParameter="Down"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <ScrollViewer Grid.Row="2" Name="MainScrollViewer"
+                        HorizontalScrollBarVisibility="Auto"
+                        VerticalScrollBarVisibility="Auto"
+                        Background="#222222">
+            <Border Background="#333333" BorderBrush="#555555" BorderThickness="1" Margin="4">
+              <Panel Name="WorldPanel" Background="#222222"
+                     Width="{Binding CanvasWidth, FallbackValue=2000}"
+                     Height="{Binding CanvasHeight, FallbackValue=1500}"
+                     HorizontalAlignment="Left" VerticalAlignment="Top">
+                <Canvas Name="MainCanvas" RenderTransformOrigin="0,0"
+                        Width="{Binding CanvasWidth, FallbackValue=2000}"
+                        Height="{Binding CanvasHeight, FallbackValue=1500}"
+                        Background="Transparent"
+                        Focusable="True">
+                  <!-- Элемент для отображения фоновой карты -->
+                  <Image Name="BackgroundImage" Stretch="Uniform" IsHitTestVisible="False"
+                         Width="{Binding CanvasWidth, FallbackValue=2000}"
+                         Height="{Binding CanvasHeight, FallbackValue=1500}" />
+                  <!-- Элементы будут добавляться сюда через код -->
+                </Canvas>
+              </Panel>
+            </Border>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
+      <!-- Properties Panel -->
+      <Border Grid.Column="3" Classes="Panel" BorderThickness="1,0,0,0" Margin="6,0,0,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="12" Spacing="12">
+
+            <!-- Session Code Panel -->
+            <Border Name="SessionCodePanel" IsVisible="False" Classes="Panel"
+                    BorderThickness="1" Padding="12" CornerRadius="6" Margin="0,0,0,12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="КОД СЕССИИ" FontWeight="Bold" Foreground="#00FFFF"
+                           FontSize="11" HorizontalAlignment="Center"/>
+                <Border Background="#444444" Padding="8,4" CornerRadius="4">
+                  <TextBlock Name="SessionCodeDisplay" Text="ABC123" HorizontalAlignment="Center"
+                             Foreground="#FFFFFF" FontSize="16" FontWeight="Bold"/>
+                </Border>
+                <TextBlock Name="SessionIpInfo" Text="IP: определяем..." HorizontalAlignment="Center"
+                           Foreground="#00FFFF" FontSize="10"/>
+                <TextBlock Name="SessionStatusText" Text="Ожидание подключения..." HorizontalAlignment="Center"
+                           Foreground="#00FF00" FontSize="10"/>
+              </StackPanel>
+            </Border>
+
+            <TextBlock Text="СЛОИ" FontWeight="Bold" Foreground="#00FFFF"
+                       FontSize="13" LetterSpacing="1"/>
+            <StackPanel Spacing="6">
+              <CheckBox Name="FriendlyLayerCheckBox" Content="Дружественные" IsChecked="True"/>
+              <CheckBox Name="EnemyLayerCheckBox" Content="Противник" IsChecked="True"/>
+              <CheckBox Name="LinesLayerCheckBox" Content="Линии" IsChecked="True"/>
+              <CheckBox Name="MarkersLayerCheckBox" Content="Маркеры" IsChecked="True"/>
+            </StackPanel>
+
+            <Separator Background="#555555" Margin="0,4"/>
+
+            <TextBlock Text="СТАТУС" FontWeight="Bold" Foreground="#00FFFF"
+                       FontSize="13" LetterSpacing="1"/>
+            <StackPanel Spacing="4">
+              <TextBlock Name="StatusToolText" Text="Инструмент: Выделение"
+                         Foreground="#AAAAAA" FontSize="11"/>
+              <TextBlock Name="StatusZoomText" Text="Масштаб: 100%"
+                         Foreground="#AAAAAA" FontSize="11"/>
+              <TextBlock Name="StatusCoordsText" Text="Коорд: -"
+                         Foreground="#AAAAAA" FontSize="11"/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+      </TabItem>
+
+      <TabItem Header="Цвета">
+        <Grid Margin="12">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+
+          <TextBlock Text="НАСТРОЙКИ ЦВЕТА" FontWeight="Bold" Foreground="#00FFFF"
+                     FontSize="14" Margin="0,0,0,12"/>
+
+          <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="12">
+              <!-- Основные цвета -->
+              <StackPanel Spacing="6">
+                <TextBlock Text="Основные цвета" FontWeight="Bold" Foreground="#FFFFFF" FontSize="12"/>
+                <WrapPanel>
+                  <Button Content="⚫" Background="#FF000000" Foreground="#FFFFFF" Width="32" Height="32" Margin="2"/>
+                  <Button Content="⚪" Background="#FFFFFFFF" Foreground="#000000" Width="32" Height="32" Margin="2"/>
+                  <Button Content="🔴" Background="#FFFF0000" Foreground="#FFFFFF" Width="32" Height="32" Margin="2"/>
+                  <Button Content="🔵" Background="#FF0000FF" Foreground="#FFFFFF" Width="32" Height="32" Margin="2"/>
+                  <Button Content="🟢" Background="#FF00FF00" Foreground="#FFFFFF" Width="32" Height="32" Margin="2"/>
+                  <Button Content="🟡" Background="#FFFFFF00" Foreground="#000000" Width="32" Height="32" Margin="2"/>
+                  <Button Content="🟠" Background="#FFFFA500" Foreground="#FFFFFF" Width="32" Height="32" Margin="2"/>
+                  <Button Content="🟣" Background="#FF800080" Foreground="#FFFFFF" Width="32" Height="32" Margin="2"/>
+                </WrapPanel>
+              </StackPanel>
+
+              <!-- Толщина линии -->
+              <StackPanel Spacing="6">
+                <TextBlock Text="Толщина линии" FontWeight="Bold" Foreground="#FFFFFF" FontSize="12"/>
+                <Slider Name="LineThicknessSlider" Minimum="1" Maximum="10" Value="2"
+                        TickFrequency="1" IsSnapToTickEnabled="True"/>
+                <TextBlock Text="{Binding ElementName=LineThicknessSlider, Path=Value, StringFormat='Толщина: {0}'}"
+                           Foreground="#AAAAAA" FontSize="11" HorizontalAlignment="Center"/>
+              </StackPanel>
+
+              <!-- Шрифт -->
+              <StackPanel Spacing="6">
+                <TextBlock Text="Шрифт" FontWeight="Bold" Foreground="#FFFFFF" FontSize="12"/>
+                <ComboBox Name="FontFamilyComboBox" SelectedIndex="0">
+                  <ComboBoxItem Content="Arial"/>
+                  <ComboBoxItem Content="Calibri"/>
+                  <ComboBoxItem Content="Times New Roman"/>
+                  <ComboBoxItem Content="Courier New"/>
+                </ComboBox>
+
+                <TextBlock Text="Размер шрифта" FontWeight="Bold" Foreground="#FFFFFF" FontSize="12" Margin="0,8,0,0"/>
+                <Slider Name="FontSizeSlider" Minimum="8" Maximum="48" Value="12"
+                        TickFrequency="2" IsSnapToTickEnabled="True"/>
+                <TextBlock Text="{Binding ElementName=FontSizeSlider, Path=Value, StringFormat='Размер: {0}pt'}"
+                           Foreground="#AAAAAA" FontSize="11" HorizontalAlignment="Center"/>
+              </StackPanel>
+
+              <!-- Цвет текста -->
+              <StackPanel Spacing="6">
+                <TextBlock Text="Цвет текста" FontWeight="Bold" Foreground="#FFFFFF" FontSize="12"/>
+                <WrapPanel>
+                  <Button Content="⚫" Background="#FF000000" Foreground="#FFFFFF" Width="32" Height="32" Margin="2"/>
+                  <Button Content="⚪" Background="#FFFFFFFF" Foreground="#000000" Width="32" Height="32" Margin="2"/>
+                  <Button Content="🔴" Background="#FFFF0000" Foreground="#FFFFFF" Width="32" Height="32" Margin="2"/>
+                  <Button Content="🔵" Background="#FF0000FF" Foreground="#FFFFFF" Width="32" Height="32" Margin="2"/>
+                  <Button Content="🟢" Background="#FF00FF00" Foreground="#FFFFFF" Width="32" Height="32" Margin="2"/>
+                </WrapPanel>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+
+    </TabControl>
+
+    <!-- Status Bar -->
+    <Border Grid.Row="3" Classes="Panel" BorderThickness="0,1,0,0" Height="32">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Margin="12,0"/>
+        <TextBlock Text="{Binding ZoomLevel, StringFormat='Масштаб: {0:P0}'}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

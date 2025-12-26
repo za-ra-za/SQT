@@ -1,0 +1,281 @@
+<!-- Views/TrainingView.axaml -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:TacticalSketcherApp.Converters"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             x:Class="TacticalSketcherApp.Views.TrainingView"
+             Background="{StaticResource BackgroundPrimary}">
+
+  <UserControl.Resources>
+    <!-- Конвертеры -->
+    <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+    <Thickness x:Key="PanelPadding">16,12</Thickness>
+    <CornerRadius x:Key="ElementCornerRadius">6</CornerRadius>
+  </UserControl.Resources>
+
+  <Grid>
+    <!-- Основной интерфейс тренировок (развернутый вид) -->
+    <Border Background="{StaticResource BackgroundSecondary}" CornerRadius="{StaticResource ElementCornerRadius}"
+            BorderBrush="{StaticResource BorderSecondary}" BorderThickness="1"
+            IsVisible="{Binding IsExpanded, FallbackValue=true}">
+      <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <!-- Заголовок с кнопками управления -->
+        <Border Grid.Row="0" Background="{StaticResource BackgroundAccent}"
+                CornerRadius="6,6,0,0" Padding="16,12" BorderBrush="{StaticResource BorderSecondary}" BorderThickness="0,0,0,1">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+              <TextBlock Text="🎯 ТРЕНИРОВКИ" FontWeight="Bold" Foreground="{StaticResource CyberBlue}"
+                         FontSize="16" LetterSpacing="1.5"/>
+              <Border Background="{StaticResource BackgroundPrimary}" Padding="6,2" CornerRadius="4"
+                      VerticalAlignment="Center">
+                <TextBlock Text="{Binding Trainings.Count, StringFormat='{}{0} тренировок', FallbackValue='0 тренировок'}"
+                           FontSize="12" Foreground="{StaticResource AccentPrimary}"/>
+              </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" VerticalAlignment="Center">
+              <Button Name="AddTrainingButton" Content="✚ Новая тренировка" Classes="PrimaryButton" Padding="12,6"
+                      ToolTip.Tip="Создать новую тренировочную сессию"/>
+              <Button Name="SearchButton" Content="🔍" Width="36" Height="30" Classes="IconButton"
+                      ToolTip.Tip="Поиск по тренировкам"/>
+            </StackPanel>
+
+            <Button Grid.Column="2" Name="ToggleTrainingButton" Content="◁ Свернуть" Classes="GhostButton"
+                    HorizontalAlignment="Right" Padding="10,6" Margin="0,0,8,0"
+                    ToolTip.Tip="Свернуть панель тренировок"/>
+          </Grid>
+        </Border>
+
+        <!-- Панель фильтрации -->
+        <Border Grid.Row="1" BorderBrush="{StaticResource BorderSecondary}" BorderThickness="0,0,0,1"
+                Background="{StaticResource BackgroundPrimary}" Padding="16,8">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <ComboBox SelectedItem="{Binding SelectedStatusFilter}" Margin="0,0,0,0">
+              <ComboBoxItem Content="Все статусы" IsSelected="True"/>
+              <ComboBoxItem Content="Все статусы"/>
+              <ComboBoxItem Content="Предстоящие"/>
+              <ComboBoxItem Content="Текущие"/>
+              <ComboBoxItem Content="Завершенные"/>
+            </ComboBox>
+
+            <TextBox Grid.Column="1" Text="{Binding SearchQuery, FallbackValue=''}" Watermark="Поиск тренировок..."
+                     VerticalAlignment="Center" Margin="0,0,16,0"/>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+              <TextBlock Text="Сортировка:" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}"/>
+              <ComboBox SelectedItem="{Binding SelectedSortOption}" Width="140">
+                <ComboBoxItem Content="По дате (новые)" IsSelected="True"/>
+                <ComboBoxItem Content="По дате (новые)"/>
+                <ComboBoxItem Content="По дате (старые)"/>
+                <ComboBoxItem Content="По названию (А-Я)"/>
+                <ComboBoxItem Content="По названию (Я-А)"/>
+              </ComboBox>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- Список тренировок с виртуализацией -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <ItemsControl ItemsSource="{Binding Trainings, FallbackValue={x:Null}}" Margin="0,12"
+                        VirtualizationMode="Simple">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border BorderBrush="{StaticResource BorderSecondary}"
+                        BorderThickness="2,0,0,0" CornerRadius="0,4,4,0" Margin="0,4"
+                        Background="{StaticResource BackgroundPrimary}" Padding="16">
+                  <Border.ContextMenu>
+                    <ContextMenu>
+                      <MenuItem Header="Редактировать" Command="{Binding $parent[UserControl].DataContext.TrainingViewModel.EditTrainingCommand}"
+                                CommandParameter="{Binding}"/>
+                      <MenuItem Header="Продлить" Command="{Binding $parent[UserControl].DataContext.TrainingViewModel.ExtendTrainingCommand}"
+                                CommandParameter="{Binding}" IsEnabled="{Binding IsActive, FallbackValue=false}"/>
+                      <MenuItem Header="Завершить" Command="{Binding $parent[UserControl].DataContext.TrainingViewModel.CompleteTrainingCommand}"
+                                CommandParameter="{Binding}" IsEnabled="{Binding IsActive, FallbackValue=false}"/>
+                      <Separator/>
+                      <MenuItem Header="Удалить" Command="{Binding $parent[UserControl].DataContext.TrainingViewModel.DeleteTrainingCommand}"
+                                CommandParameter="{Binding}" Foreground="{StaticResource ErrorRed, FallbackValue=#F44336}"/>
+                    </ContextMenu>
+                  </Border.ContextMenu>
+
+                  <Grid RowDefinitions="Auto,Auto,Auto,*" ColumnDefinitions="Auto,*">
+                    <!-- Статус и дата -->
+                    <StackPanel Orientation="Horizontal" Spacing="12" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+                      <Border Background="{Binding Status, Converter={StaticResource StatusColorConverter}, FallbackValue={StaticResource BorderSecondary}}" Width="12" Height="12"
+                              CornerRadius="6" Margin="0,2,0,0"/>
+                      <TextBlock Text="{Binding Status, FallbackValue='Неизвестен'}" FontWeight="SemiBold" FontSize="12"
+                                 Foreground="{Binding Status, Converter={StaticResource StatusColorConverter}, FallbackValue={StaticResource TextSecondary}}"/>
+                      <TextBlock Text="{Binding Date, StringFormat='{}{0:dd MMMM yyyy • HH:mm}', FallbackValue='--.--.---- --:--'}"
+                                 FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="12,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Заголовок с иконкой -->
+                    <StackPanel Orientation="Horizontal" Spacing="10" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,6,0,8">
+                      <TextBlock Text="⚔️" FontSize="18"/>
+                      <TextBlock Text="{Binding Title, FallbackValue='Без названия'}" FontWeight="Bold" FontSize="16"
+                                 Foreground="{StaticResource CyberBlue}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Статистика участников -->
+                    <Grid Grid.Row="2" Grid.Column="0" ColumnDefinitions="Auto,Auto">
+                      <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="👥" FontSize="12"/>
+                        <TextBlock Text="{Binding Players.Count, StringFormat='{}{0} участников', FallbackValue='0 участников'}" FontSize="12" Foreground="{StaticResource TextSecondary}"/>
+                      </StackPanel>
+                      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="⏱️" FontSize="12"/>
+                        <TextBlock Text="{Binding Duration, StringFormat='{}{0:hh\\:mm}', FallbackValue='00:00'}" FontSize="12" Foreground="{StaticResource TextSecondary}"/>
+                      </StackPanel>
+                    </Grid>
+
+                    <!-- Основной контент -->
+                    <Grid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
+                      <Grid RowDefinitions="*,Auto">
+                        <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto" Margin="0,0,0,8">
+                          <TextBlock Text="{Binding Description, FallbackValue='Описание отсутствует'}" FontSize="13" TextWrapping="Wrap"
+                                     Foreground="{StaticResource TextPrimary}" LineHeight="18"/>
+                        </ScrollViewer>
+
+                        <!-- Панель сообщений -->
+                        <Border Grid.Row="1" BorderBrush="{StaticResource BorderSecondary}" BorderThickness="0,1,0,0" Padding="0,8,0,0">
+                          <Grid RowDefinitions="Auto,*">
+                            <TextBlock Text="💬 Последние сообщения" FontWeight="SemiBold" FontSize="13"
+                                       Foreground="{StaticResource TextSecondary}"/>
+
+                            <ScrollViewer Grid.Row="1" MaxHeight="100" VerticalScrollBarVisibility="Auto">
+                              <ItemsControl ItemsSource="{Binding RecentMessages, FallbackValue={x:Null}}" Margin="0,4,0,0">
+                                <ItemsControl.ItemTemplate>
+                                  <DataTemplate>
+                                    <Grid ColumnDefinitions="Auto,*" Margin="0,4">
+                                      <Ellipse Width="24" Height="24" Fill="{Binding AuthorColor, FallbackValue={StaticResource TextSecondary}}"
+                                               VerticalAlignment="Top" Margin="0,2,0,0">
+                                        <Ellipse.Clip>
+                                          <EllipseGeometry RadiusX="12" RadiusY="12" Center="12,12"/>
+                                        </Ellipse.Clip>
+                                        <TextBlock Text="{Binding AuthorInitials, FallbackValue='?'}" FontSize="10"
+                                                   Foreground="White" HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                      </Ellipse>
+                                      <StackPanel Grid.Column="1">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                          <TextBlock Text="{Binding Author, FallbackValue='Неизвестен'}" FontWeight="Bold" FontSize="11"/>
+                                          <TextBlock Text="{Binding Timestamp, StringFormat='{}{0:HH:mm}', FallbackValue='--:--'}"
+                                                     FontSize="10" Foreground="{StaticResource TextTertiary}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Content, FallbackValue='...'}" FontSize="12" TextWrapping="Wrap"
+                                                   MaxLines="2" TextTrimming="CharacterEllipsis"/>
+                                      </StackPanel>
+                                    </Grid>
+                                  </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                              </ItemsControl>
+                            </ScrollViewer>
+                          </Grid>
+                        </Border>
+                      </Grid>
+                    </Grid>
+
+                    <!-- Индикатор новых сообщений -->
+                    <Border Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Background="{StaticResource CyberBlue}" CornerRadius="10" Padding="6,2"
+                            IsVisible="{Binding HasNewMessages, FallbackValue=false}" Margin="0,0,8,0">
+                      <TextBlock Text="{Binding NewMessagesCount, StringFormat='{}+{0}', FallbackValue='+0'}" FontSize="10"
+                                 Foreground="White" FontWeight="Bold"/>
+                    </Border>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Панель отправки сообщения -->
+        <Border Grid.Row="3" BorderBrush="{StaticResource BorderSecondary}" BorderThickness="0,1,0,0"
+                Background="{StaticResource BackgroundPrimary}" Padding="16" CornerRadius="0,0,6,6">
+          <Grid RowDefinitions="Auto,Auto">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBox Name="MessageTextBox" Text="{Binding NewMessageText, FallbackValue=''}" AcceptsReturn="True" MaxHeight="100"
+                       Watermark="Напишите сообщение..." FontSize="13" Padding="12,8"
+                       KeyDown="MessageTextBox_KeyDown"/>
+
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Bottom">
+                <Button Content="📎" Width="36" Height="36" Classes="IconButton" Margin="0,0,4,0"
+                        ToolTip.Tip="Прикрепить файл"/>
+                <Button Name="SendMessageButton" Content="➤" Width="40" Height="36" Classes="PrimaryIconButton"
+                        ToolTip.Tip="Отправить сообщение"/>
+              </StackPanel>
+            </Grid>
+
+            <!-- Быстрые команды -->
+            <ItemsControl Grid.Row="1" ItemsSource="{Binding QuickCommands, FallbackValue={x:Null}}"
+                          ItemsPanel="{StaticResource HorizontalWrapPanelTemplate}"
+                          ItemTemplate="{StaticResource QuickCommandTemplate}"/>
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- Мини-вид (свернутое состояние) -->
+    <Border Name="MiniForum" Background="{StaticResource BackgroundSecondary}" BorderBrush="{StaticResource BorderSecondary}"
+            BorderThickness="1" CornerRadius="8" Padding="12"
+            HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="16"
+            IsVisible="{Binding IsExpanded, Converter={StaticResource InverseBoolConverter}, FallbackValue=false}"
+            PointerPressed="OnMiniForumPressed" Cursor="Hand"
+            Classes="SlideFromBottom">
+      <Grid ColumnDefinitions="Auto,*">
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <TextBlock Text="🎯" FontSize="14" VerticalAlignment="Center"/>
+          <Border Background="{StaticResource ErrorRed}" CornerRadius="8" Width="16" Height="16"
+                  IsVisible="{Binding HasUnreadMessages, FallbackValue=false}" HorizontalAlignment="Right"
+                  VerticalAlignment="Top" Margin="0,-4,0,0">
+            <TextBlock Text="{Binding UnreadMessagesCount, FallbackValue=0}" FontSize="10"
+                       Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1">
+          <TextBlock Text="Тренировки" FontWeight="Bold" Foreground="{StaticResource CyberBlue}"
+                     FontSize="13"/>
+          <TextBlock Text="{Binding NextTrainingPreview, FallbackValue='Нет предстоящих тренировок'}" FontSize="11"
+                     Foreground="{StaticResource TextSecondary}" MaxLines="1" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Диалог создания тренировки (инлайн) -->
+    <Border Background="{StaticResource BackgroundPrimary}" BorderBrush="{StaticResource BorderSecondary}"
+            BorderThickness="1" CornerRadius="8" Padding="16" Margin="24"
+            IsVisible="{Binding IsCreatingNewTraining, FallbackValue=false}"
+            VerticalAlignment="Center" HorizontalAlignment="Center"
+            Width="500">
+      <Border Background="{StaticResource BackgroundSecondary}" CornerRadius="8" Padding="16">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*">
+          <TextBlock Text="Создание новой тренировки" FontWeight="Bold" FontSize="16"
+                     Foreground="{StaticResource CyberBlue}" HorizontalAlignment="Center"/>
+
+          <TextBox Grid.Row="1" Text="{Binding NewTrainingTitle, FallbackValue=''}" MaxLength="100"
+                   Watermark="Название тренировки..." FontSize="13"/>
+
+          <DatePicker Grid.Row="2" SelectedDate="{Binding NewTrainingDate, FallbackValue={x:Null}}"
+                      PlaceholderText="Дата тренировки"/>
+
+          <TimePicker Grid.Row="3" SelectedTime="{Binding NewTrainingTime, FallbackValue={x:Null}}"
+                      PlaceholderText="Время начала"/>
+
+          <TextBox Grid.Row="4" Text="{Binding NewTrainingDuration, FallbackValue=''}" MaxLength="10"
+                   Watermark="Длительность (чч:мм)" FontSize="13"/>
+
+          <TextBox Grid.Row="5" Text="{Binding NewTrainingDescription, FallbackValue=''}" MaxLength="500"
+                   AcceptsReturn="True" Height="80" Watermark="Описание тренировки..." FontSize="13"/>
+
+          <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12" Margin="0,8,0,0">
+            <Button Content="Отмена" Command="{Binding CancelCreateTrainingCommand, FallbackValue={x:Null}}"
+                    Classes="SecondaryButton" Padding="16,6"/>
+            <Button Content="Создать" Command="{Binding CreateTrainingCommand, FallbackValue={x:Null}}"
+                    CommandParameter="{Binding}" Classes="PrimaryButton" Padding="16,6"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Border>
+
+  </Grid>
+</UserControl>

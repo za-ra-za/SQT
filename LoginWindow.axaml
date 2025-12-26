@@ -1,0 +1,100 @@
+<!-- LoginWindow.axaml -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TacticalSketcherApp.LoginWindow"
+        Title="Tactical Sketcher - Авторизация"
+        Width="500"
+        Height="700"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False">
+
+  <Grid RowDefinitions="Auto,*,Auto" Background="{StaticResource BackgroundGradient}">
+
+    <!-- Header -->
+    <Border Grid.Row="0" Classes="Panel" BorderThickness="0,0,0,1" Padding="24,20">
+      <StackPanel Spacing="8" HorizontalAlignment="Center">
+        <TextBlock Text="TACTICAL SKETCHER" FontSize="24" FontWeight="Bold"
+                   Foreground="{StaticResource CyberBlue}" HorizontalAlignment="Center"
+                   LetterSpacing="2"/>
+        <TextBlock Text="Военный планировщик" FontSize="14"
+                   Foreground="{StaticResource TextSecondary}" HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Main Content -->
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="24" Margin="32" VerticalAlignment="Center">
+
+        <!-- Login Form -->
+        <Border Name="LoginFormBorder" Classes="Panel" Padding="24" CornerRadius="8">
+          <StackPanel Spacing="16">
+            <TextBlock Text="АВТОРИЗАЦИЯ" FontSize="18" FontWeight="Bold"
+                       Foreground="{StaticResource CyberBlue}" HorizontalAlignment="Center"
+                       LetterSpacing="1"/>
+
+            <StackPanel Spacing="8">
+              <TextBlock Text="ЛОГИН" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+              <TextBox Name="LoginTextBox" Watermark="Введите логин" MaxLength="50"/>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+              <TextBlock Text="ПАРОЛЬ" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+              <TextBox Name="PasswordTextBox" Watermark="Введите пароль" PasswordChar="•" MaxLength="50"/>
+            </StackPanel>
+
+            <Button Name="LoginButton" Content="ВОЙТИ" Click="OnLoginButtonClick" Height="48"
+                    Background="{StaticResource AccentGradient}" Foreground="{StaticResource BackgroundPrimary}"
+                    FontSize="16" FontWeight="Bold"/>
+          </StackPanel>
+        </Border>
+
+        <!-- Mode Selection (Hidden initially) -->
+        <Border Name="ModeSelectionPanel" IsVisible="False" Classes="Panel" Padding="24" CornerRadius="8">
+          <StackPanel Spacing="16">
+            <TextBlock Text="ВЫБЕРИТЕ РЕЖИМ РАБОТЫ" FontSize="18" FontWeight="Bold"
+                       Foreground="{StaticResource CyberBlue}" HorizontalAlignment="Center"
+                       LetterSpacing="1"/>
+
+            <Button Name="SoloButton" Content="🔸 ОДИНОЧНАЯ РАБОТА" Click="OnSoloButtonClick"
+                    ToolTip.Tip="Работа без подключения к сети"/>
+            <Button Name="CreateSessionButton" Content="🌐 СОЗДАТЬ СЕССИЮ" Click="OnCreateSessionButtonClick"
+                    ToolTip.Tip="Создать новую сессию для совместной работы"/>
+            <Button Name="JoinSessionButton" Content="📡 ПРИСОЕДИНИТЬСЯ К СЕССИИ" Click="OnJoinSessionButtonClick"
+                    ToolTip.Tip="Присоединиться к существующей сессии"/>
+
+            <!-- Join Session Panel -->
+            <Border Name="JoinPanel" IsVisible="False" Classes="Panel" Padding="16" CornerRadius="6"
+                    BorderBrush="{StaticResource BorderAccent}" BorderThickness="1">
+              <StackPanel Spacing="12">
+                  <TextBlock Text="КОД СЕССИИ" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource CyberBlue}"/>
+                  <TextBox Name="SessionCodeTextBox" Watermark="Введите 6-значный код" MaxLength="6"
+                           HorizontalAlignment="Center" FontSize="18" FontWeight="Bold"/>
+                  <TextBlock Text="Система автоматически найдет сессию по коду" FontSize="11"
+                             Foreground="{StaticResource TextTertiary}" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                    <Button Name="ConnectButton" Content="ПОДКЛЮЧИТЬСЯ" Click="OnConnectButtonClick"/>
+                    <Button Name="BackButton" Content="НАЗАД" Click="OnBackButtonClick"
+                            Background="{StaticResource BackgroundAccent}" Foreground="{StaticResource TextSecondary}"/>
+                  </StackPanel>
+                </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- Status -->
+        <TextBlock Name="StatusTextBlock" Text="" HorizontalAlignment="Center"
+                   Foreground="{StaticResource CyberGreen}" FontSize="12"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Footer -->
+    <Border Grid.Row="2" Classes="Panel" BorderThickness="0,1,0,0" Padding="16">
+      <StackPanel Spacing="4" HorizontalAlignment="Center">
+        <TextBlock Text="Совместное редактирование через P2P" FontSize="11"
+                   Foreground="{StaticResource TextTertiary}" HorizontalAlignment="Center"/>
+        <TextBlock Text="v2.0.0" FontSize="10" Foreground="{StaticResource TextTertiary}"
+                   HorizontalAlignment="Center" Opacity="0.6"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

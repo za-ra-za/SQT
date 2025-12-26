@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TacticalSketcherApp.SplashScreen"
+        Title="Tactical Sketcher"
+        Width="600"
+        Height="400"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        ShowInTaskbar="False"
+        Topmost="True">
+
+  <Grid Background="{StaticResource BackgroundGradient}">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="24">
+
+      <!-- Logo/Icon -->
+      <StackPanel Spacing="16" HorizontalAlignment="Center">
+        <Canvas Width="120" Height="120" HorizontalAlignment="Center">
+          <Ellipse Fill="{StaticResource AccentGradient}" Width="120" Height="120"/>
+          <Path Data="M40 35 L60 25 L80 35 L80 55 L60 65 L40 55 Z"
+                Fill="{StaticResource BackgroundPrimary}" Stroke="{StaticResource CyberBlue}" StrokeThickness="2"/>
+          <Path Data="M50 45 L60 40 L70 45" Fill="Transparent" Stroke="{StaticResource CyberBlue}" StrokeThickness="2"/>
+          <Ellipse Fill="{StaticResource CyberBlue}" Width="8" Height="8" Canvas.Left="56" Canvas.Top="50"/>
+        </Canvas>
+
+        <TextBlock Text="TACTICAL SKETCHER"
+                   FontSize="28" FontWeight="Bold" Foreground="{StaticResource CyberBlue}"
+                   HorizontalAlignment="Center" LetterSpacing="3"/>
+        <TextBlock Text="Военный планировщик"
+                   FontSize="16" Foreground="{StaticResource TextSecondary}"
+                   HorizontalAlignment="Center"/>
+      </StackPanel>
+
+      <!-- Progress Section -->
+      <StackPanel Spacing="12" HorizontalAlignment="Center" Width="300">
+        <TextBlock Name="StatusTextBlock" Text="Инициализация системы..."
+                   HorizontalAlignment="Center" Foreground="{StaticResource CyberBlue}"
+                   FontSize="14" FontWeight="SemiBold"/>
+
+        <ProgressBar Name="ProgressBar" Value="0" Maximum="100" Height="8"
+                     Background="{StaticResource BackgroundAccent}"
+                     Foreground="{StaticResource AccentGradient}"/>
+
+        <TextBlock Name="ProgressTextBlock" Text="0%"
+                   HorizontalAlignment="Center" Foreground="{StaticResource TextTertiary}"
+                   FontSize="12"/>
+      </StackPanel>
+
+      <!-- Version Info -->
+      <StackPanel HorizontalAlignment="Center" Spacing="4">
+        <TextBlock Text="v2.0.0" Foreground="{StaticResource TextTertiary}"
+                   HorizontalAlignment="Center" FontSize="12"/>
+        <TextBlock Text="Загрузка ресурсов..." Foreground="{StaticResource TextTertiary}"
+                   HorizontalAlignment="Center" FontSize="10" Opacity="0.7"/>
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</Window>

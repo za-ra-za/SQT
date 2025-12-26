@@ -1,0 +1,45 @@
+<!-- Views/SlidePreviewItem.axaml -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TacticalSketcherApp.Views.SlidePreviewItem">
+  <UserControl.Styles>
+    <Style Selector="Border.slide-preview">
+      <Setter Property="Background" Value="#001122"/>
+      <Setter Property="BorderBrush" Value="#00ffff40"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="3"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Border.slide-preview:pointerover">
+      <Setter Property="Background" Value="#002244"/>
+      <Setter Property="BorderBrush" Value="#00ffff80"/>
+    </Style>
+    <Style Selector="Border.slide-preview.active">
+      <Setter Property="BorderBrush" Value="#00ffff"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="Background" Value="#003366"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Border x:Name="RootBorder" Classes="slide-preview" Width="100" Height="75" Margin="2">
+    <Grid>
+      <!-- Thumbnail image -->
+      <Image x:Name="ThumbnailImage" Stretch="Uniform" Width="90" Height="60" Margin="2"/>
+      <!-- Slide name overlay -->
+      <Border Background="#00000080" VerticalAlignment="Bottom" Height="15">
+        <TextBlock x:Name="SlideNameText" FontSize="8" Foreground="#ffffff"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis"/>
+      </Border>
+      <!-- Active indicator -->
+      <Border x:Name="ActiveIndicator" Background="#00ffff" Width="4" HorizontalAlignment="Left"
+              VerticalAlignment="Stretch" IsVisible="False"/>
+      <!-- Menu button -->
+      <Button x:Name="MenuButton" Content="⋮" Width="16" Height="16"
+              Background="#00000080" Foreground="#ffffff"
+              BorderBrush="Transparent" BorderThickness="0"
+              HorizontalAlignment="Right" VerticalAlignment="Top" Margin="2"
+              FontSize="12" FontWeight="Bold" Padding="0"/>
+    </Grid>
+  </Border>
+</UserControl>

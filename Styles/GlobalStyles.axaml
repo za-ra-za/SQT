@@ -1,0 +1,250 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Monochrome Gray-Black-White Color Palette -->
+    <Styles.Resources>
+        <!-- Primary Colors -->
+        <SolidColorBrush x:Key="CyberBlue">#ffffff</SolidColorBrush>
+        <SolidColorBrush x:Key="CyberCyan">#cccccc</SolidColorBrush>
+        <SolidColorBrush x:Key="CyberGreen">#aaaaaa</SolidColorBrush>
+        <SolidColorBrush x:Key="CyberRed">#888888</SolidColorBrush>
+        <SolidColorBrush x:Key="CyberPurple">#666666</SolidColorBrush>
+
+        <!-- Background Colors -->
+        <SolidColorBrush x:Key="BackgroundPrimary">#000000</SolidColorBrush>
+        <SolidColorBrush x:Key="BackgroundSecondary">#222222</SolidColorBrush>
+        <SolidColorBrush x:Key="BackgroundTertiary">#111111</SolidColorBrush>
+        <SolidColorBrush x:Key="BackgroundAccent">#333333</SolidColorBrush>
+
+        <!-- Border Colors -->
+        <SolidColorBrush x:Key="BorderPrimary">#666666</SolidColorBrush>
+        <SolidColorBrush x:Key="BorderSecondary">#444444</SolidColorBrush>
+        <SolidColorBrush x:Key="BorderAccent">#888888</SolidColorBrush>
+
+        <!-- Text Colors -->
+        <SolidColorBrush x:Key="TextPrimary">#ffffff</SolidColorBrush>
+        <SolidColorBrush x:Key="TextSecondary">#cccccc</SolidColorBrush>
+        <SolidColorBrush x:Key="TextTertiary">#aaaaaa</SolidColorBrush>
+
+        <!-- Gradients -->
+        <LinearGradientBrush x:Key="PanelGradient" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#333333" Offset="0"/>
+            <GradientStop Color="#222222" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BackgroundGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#000000" Offset="0"/>
+            <GradientStop Color="#111111" Offset="0.5"/>
+            <GradientStop Color="#000000" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ButtonHoverGradient" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#444444" Offset="0"/>
+            <GradientStop Color="#555555" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#666666" Offset="0"/>
+            <GradientStop Color="#888888" Offset="1"/>
+        </LinearGradientBrush>
+    </Styles.Resources>
+
+    <!-- Global Window Styles -->
+    <Style Selector="Window">
+        <Setter Property="Background" Value="{StaticResource BackgroundPrimary}"/>
+        <Setter Property="FontFamily" Value="Inter, Segoe UI, sans-serif"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="TransparencyLevelHint" Value="AcrylicBlur"/>
+    </Style>
+
+    <!-- Button Styles -->
+    <Style Selector="Button">
+        <Setter Property="Background" Value="{StaticResource BackgroundAccent}"/>
+        <Setter Property="Foreground" Value="{StaticResource CyberBlue}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderPrimary}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.2"/>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.2"/>
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button:pointerover">
+        <Setter Property="Background" Value="{StaticResource ButtonHoverGradient}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CyberCyan}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <Style Selector="Button:pressed">
+        <Setter Property="RenderTransform" Value="scale(0.98)"/>
+    </Style>
+
+    <Style Selector="Button:disabled">
+        <Setter Property="Opacity" Value="0.3"/>
+        <Setter Property="Cursor" Value="Arrow"/>
+    </Style>
+
+    <!-- Toolbar Button Styles -->
+    <Style Selector="Button.ToolbarButton">
+        <Setter Property="Background" Value="{StaticResource BackgroundSecondary}"/>
+        <Setter Property="Foreground" Value="{StaticResource CyberBlue}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderAccent}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="PART_Border" Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                    Content="{TemplateBinding Content}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button.ToolbarButton:pointerover">
+        <Setter Property="Background" Value="{StaticResource ButtonHoverGradient}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CyberCyan}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+    </Style>
+
+    <Style Selector="Button.ToolbarButton:pressed">
+        <Setter Property="RenderTransform" Value="scale(0.95)"/>
+    </Style>
+
+    <Style Selector="Button.ToolbarButton.active">
+        <Setter Property="Background" Value="{StaticResource CyberCyan}"/>
+        <Setter Property="Foreground" Value="{StaticResource BackgroundPrimary}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CyberCyan}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+    <!-- TextBox Styles -->
+    <Style Selector="TextBox">
+        <Setter Property="Background" Value="{StaticResource BackgroundAccent}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderPrimary}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource CyberBlue}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource CyberBlue}"/>
+    </Style>
+
+    <Style Selector="TextBox:focus">
+        <Setter Property="BorderBrush" Value="{StaticResource CyberCyan}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+    <!-- TextBlock Styles -->
+    <Style Selector="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="FontSize" Value="14"/>
+    </Style>
+
+    <!-- Border Styles -->
+    <Style Selector="Border.Panel">
+        <Setter Property="Background" Value="{StaticResource PanelGradient}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderSecondary}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+
+    <!-- CheckBox Styles -->
+    <Style Selector="CheckBox">
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="FontSize" Value="14"/>
+    </Style>
+
+    <Style Selector="CheckBox /template/ Border#NormalRectangle">
+        <Setter Property="Background" Value="{StaticResource BackgroundAccent}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderPrimary}"/>
+    </Style>
+
+    <Style Selector="CheckBox:checked /template/ Border#NormalRectangle">
+        <Setter Property="Background" Value="{StaticResource CyberCyan}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CyberCyan}"/>
+    </Style>
+
+    <!-- ProgressBar Styles -->
+    <Style Selector="ProgressBar">
+        <Setter Property="Background" Value="{StaticResource BackgroundAccent}"/>
+        <Setter Property="Foreground" Value="{StaticResource AccentGradient}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderPrimary}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Height" Value="8"/>
+        <Setter Property="CornerRadius" Value="4"/>
+    </Style>
+
+    <!-- Menu Styles -->
+    <Style Selector="Menu">
+        <Setter Property="Background" Value="{StaticResource PanelGradient}"/>
+        <Setter Property="Foreground" Value="{StaticResource CyberBlue}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderSecondary}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
+
+    <Style Selector="MenuItem">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource CyberBlue}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="12,8"/>
+    </Style>
+
+    <Style Selector="MenuItem:pointerover">
+        <Setter Property="Background" Value="{StaticResource ButtonHoverGradient}"/>
+    </Style>
+
+    <Style Selector="MenuItem:separator">
+        <Setter Property="Background" Value="{StaticResource BorderSecondary}"/>
+        <Setter Property="Height" Value="1"/>
+        <Setter Property="Margin" Value="4,2"/>
+    </Style>
+
+    <!-- ScrollViewer Styles -->
+    <Style Selector="ScrollViewer">
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+    <!-- ScrollBar Styles -->
+    <Style Selector="ScrollBar">
+        <Setter Property="Background" Value="{StaticResource BackgroundAccent}"/>
+    </Style>
+
+    <Style Selector="ScrollBar Thumb">
+        <Setter Property="Background" Value="{StaticResource BorderPrimary}"/>
+    </Style>
+
+    <Style Selector="ScrollBar Thumb:pointerover">
+        <Setter Property="Background" Value="{StaticResource CyberCyan}"/>
+    </Style>
+
+    <!-- ToolTip Styles -->
+    <Style Selector="ToolTip">
+        <Setter Property="Background" Value="{StaticResource BackgroundSecondary}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderAccent}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Padding" Value="8"/>
+    </Style>
+
+</Styles>

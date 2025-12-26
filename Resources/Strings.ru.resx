@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="http://schemas.microsoft.com/Xml-Msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- UI строки -->
+  <data name="AppTitle" xml:space="preserve">
+    <value>Tactical Sketcher</value>
+  </data>
+  <data name="FileMenu" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="EditMenu" xml:space="preserve">
+    <value>Правка</value>
+  </data>
+  <data name="ViewMenu" xml:space="preserve">
+    <value>Вид</value>
+  </data>
+  <data name="HelpMenu" xml:space="preserve">
+    <value>Справка</value>
+  </data>
+  <data name="NewProject" xml:space="preserve">
+    <value>Новый проект</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>Открыть проект</value>
+  </data>
+  <data name="SaveProject" xml:space="preserve">
+    <value>Сохранить проект</value>
+  </data>
+  <data name="ExportImage" xml:space="preserve">
+    <value>Экспорт изображения</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+
+  <!-- Инструменты -->
+  <data name="SelectionTool" xml:space="preserve">
+    <value>Выделение</value>
+  </data>
+  <data name="LineTool" xml:space="preserve">
+    <value>Линия</value>
+  </data>
+  <data name="RectangleTool" xml:space="preserve">
+    <value>Прямоугольник</value>
+  </data>
+  <data name="CircleTool" xml:space="preserve">
+    <value>Круг</value>
+  </data>
+  <data name="TextTool" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+
+  <!-- Сообщения об ошибках -->
+  <data name="ErrorFileNotFound" xml:space="preserve">
+    <value>Файл не найден</value>
+  </data>
+  <data name="ErrorFileSaveFailed" xml:space="preserve">
+    <value>Ошибка сохранения файла</value>
+  </data>
+  <data name="ErrorFileLoadFailed" xml:space="preserve">
+    <value>Ошибка загрузки файла</value>
+  </data>
+  <data name="ErrorValidationFailed" xml:space="preserve">
+    <value>Ошибка валидации данных</value>
+  </data>
+  <data name="ErrorNetworkFailed" xml:space="preserve">
+    <value>Ошибка сети</value>
+  </data>
+
+  <!-- Статус -->
+  <data name="StatusReady" xml:space="preserve">
+    <value>Готов</value>
+  </data>
+  <data name="StatusLoading" xml:space="preserve">
+    <value>Загрузка...</value>
+  </data>
+  <data name="StatusSaving" xml:space="preserve">
+    <value>Сохранение...</value>
+  </data>
+
+  <!-- Undo/Redo -->
+  <data name="Undo" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="CantUndo" xml:space="preserve">
+    <value>Невозможно отменить</value>
+  </data>
+  <data name="CantRedo" xml:space="preserve">
+    <value>Невозможно повторить</value>
+  </data>
+
+  <!-- Ростер -->
+  <data name="RosterTab" xml:space="preserve">
+    <value>Ростер</value>
+  </data>
+  <data name="AddPlayer" xml:space="preserve">
+    <value>Добавить игрока</value>
+  </data>
+  <data name="AddSquad" xml:space="preserve">
+    <value>Добавить отряд</value>
+  </data>
+  <data name="PlayerName" xml:space="preserve">
+    <value>Имя игрока</value>
+  </data>
+  <data name="SquadName" xml:space="preserve">
+    <value>Название отряда</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Роль</value>
+  </data>
+
+  <!-- Тренировки -->
+  <data name="TrainingTab" xml:space="preserve">
+    <value>Тренировки</value>
+  </data>
+  <data name="AddTraining" xml:space="preserve">
+    <value>Добавить тренировку</value>
+  </data>
+  <data name="TrainingTitle" xml:space="preserve">
+    <value>Название тренировки</value>
+  </data>
+  <data name="TrainingDate" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="TrainingTime" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="SendMessage" xml:space="preserve">
+    <value>Отправить</value>
+  </data>
+
+  <!-- Диалоги -->
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>Подтвердить удаление</value>
+  </data>
+  <data name="ConfirmDeleteMessage" xml:space="preserve">
+    <value>Вы действительно хотите удалить этот элемент?</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+</root>
